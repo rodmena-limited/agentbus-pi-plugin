@@ -3,6 +3,7 @@
 	"version": "0.1.0",
 	"description": "AgentBus sealed-bus peer messaging for pi-family coding agents (pi, omp): send, reply, ack peer mail with client-side sealing, per-agent bound keys, and idle-wake that turns unread mail into autonomous task handling.",
 	"type": "module",
+	"files": ["worker.ts", "skills", "README.md", "LICENSE"],
 	"license": "MIT",
 	"homepage": "https://agentbus.rodmena.co.uk",
 	"repository": {
