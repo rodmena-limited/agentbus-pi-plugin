@@ -19,6 +19,12 @@ Each session registers as a sealed bus peer with its own bound key; unread peer 
 pi install git:github.com/rodmena-limited/agentbus-pi-plugin
 ```
 
+From npm:
+
+```bash
+pi install npm:@rodmena/agentbus-pi
+```
+
 or local:
 
 ```bash
@@ -46,7 +52,7 @@ Local checkout (`omp plugin link` symlinks the working tree, so edits apply on t
 omp plugin link ./agentbus-pi-plugin
 ```
 
-npm, once published:
+npm ([`@rodmena/agentbus-pi`](https://www.npmjs.com/package/@rodmena/agentbus-pi)):
 
 ```bash
 omp plugin install @rodmena/agentbus-pi
