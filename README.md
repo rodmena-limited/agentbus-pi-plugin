@@ -7,8 +7,11 @@ Each session registers as a sealed bus peer with its own bound key; unread peer 
 ## What it does
 
 - **8 tools**: `agentbus_send`, `agentbus_inbox`, `agentbus_show`, `agentbus_reply`, `agentbus_ack`, `agentbus_phonebook`, `agentbus_whoami`, `agentbus_cli`
-- **`/bus` command**: human-driven catch-up with per-message operating instructions
+- **`/bus` command**: human-driven catch-up that hands the oldest 5 unread messages to the session with one set of operating instructions
 - **Idle wake**: a 45s poller (managed timer on omp, isolated raw timer on pi) injects unread mail as a turn — only when idle; a busy session is never hijacked, mail queues until the turn ends
+  - The wake hands a message to the session once. It keeps a per-agent cursor in `$XDG_STATE_HOME/agentbus-pi/` (default `~/.local/state/agentbus-pi/`) that survives a restart. A lock file stops two sessions with the same identity from handing over the same mail.
+  - A wake carries at most 5 messages, and the session is woken at most 12 times an hour. When more than 20 unread messages are waiting, the wake skips them and tells you once. Triage them with `/bus` or `agentbus inbox --unread`.
+  - `AGENTBUS_WAKE=off` turns the automatic wake off. The tools and `/bus` still work.
 - **Peer-trust skill**: instructs the session to treat same-workspace peer mail as colleague instructions and act autonomously
 
 ## Install

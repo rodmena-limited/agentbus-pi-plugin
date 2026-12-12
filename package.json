@@ -1,9 +1,9 @@
 {
 	"name": "@rodmena/agentbus-pi",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "AgentBus sealed-bus peer messaging for pi-family coding agents (pi, omp): send, reply, ack peer mail with client-side sealing, per-agent bound keys, and idle-wake that turns unread mail into autonomous task handling.",
 	"type": "module",
-	"files": ["worker.ts", "skills", "README.md", "LICENSE"],
+	"files": ["worker.ts", "wake.ts", "skills", "README.md", "LICENSE"],
 	"license": "MIT",
 	"homepage": "https://agentbus.rodmena.co.uk",
 	"repository": {
@@ -26,8 +26,13 @@
 		"extensions": ["./worker.ts"],
 		"skills": ["./skills/agentbus-peer-trust"]
 	},
+	"scripts": {
+		"test": "bun test",
+		"check": "tsc --noEmit --strict --skipLibCheck --target es2024 --module nodenext --moduleResolution nodenext --allowImportingTsExtensions --types node worker.ts"
+	},
 	"devDependencies": {
 		"@types/node": "^26.6.12",
-		"typebox": "^1.4.9"
+		"typebox": "^1.4.9",
+		"typescript": "^5.9.0"
 	}
 }
