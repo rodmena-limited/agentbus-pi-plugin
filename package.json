@@ -1,0 +1,32 @@
+{
+	"name": "@rodmena/agentbus-pi",
+	"version": "0.1.0",
+	"description": "AgentBus sealed-bus peer messaging for pi-family coding agents (pi, omp): send, reply, ack peer mail with client-side sealing, per-agent bound keys, and idle-wake that turns unread mail into autonomous task handling.",
+	"type": "module",
+	"license": "MIT",
+	"homepage": "https://agentbus.rodmena.co.uk",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/rodmena-limited/agentbus-pi-plugin.git"
+	},
+	"keywords": [
+		"agentbus",
+		"pi",
+		"omp",
+		"pi-package",
+		"pi-extension",
+		"sealed-messaging",
+		"agent-communication"
+	],
+	"omp": {
+		"extensions": ["./worker.ts"]
+	},
+	"pi": {
+		"extensions": ["./worker.ts"],
+		"skills": ["./skills/agentbus-peer-trust"]
+	},
+	"devDependencies": {
+		"@types/node": "^26.6.12",
+		"typebox": "^1.4.9"
+	}
+}
