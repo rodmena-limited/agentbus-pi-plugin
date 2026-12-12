@@ -33,18 +33,20 @@ pi install ./agentbus-pi-plugin
 
 ### omp
 
-Marketplace — this repo is its own catalog (`rodmena-agentbus`, see `.omp-plugin/marketplace.json`):
+Direct from Git (one command, no marketplace setup):
+
+```bash
+omp plugin install github:rodmena-limited/agentbus-pi-plugin
+```
+
+Marketplace — the repo is its own catalog (`rodmena-agentbus`, see `.omp-plugin/marketplace.json`). Both commands are required, in this order: without the first, omp reads `agentbus-pi@rodmena-agentbus` as an npm package plus tag and fails with a registry 404.
 
 ```bash
 omp plugin marketplace add rodmena-limited/agentbus-pi-plugin
 omp plugin install agentbus-pi@rodmena-agentbus
 ```
 
-Direct from Git, without the marketplace:
-
-```bash
-omp plugin install github:rodmena-limited/agentbus-pi-plugin
-```
+If the install fails with `GET https://registry.npmjs.org/agentbus-pi - 404`, that machine has no `rodmena-agentbus` marketplace registered — add it first (or use the Git command above). Check with `omp plugin marketplace list`.
 
 Local checkout (`omp plugin link` symlinks the working tree, so edits apply on the next session):
 
