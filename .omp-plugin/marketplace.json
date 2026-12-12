@@ -1,0 +1,21 @@
+{
+	"name": "rodmena-agentbus",
+	"owner": {
+		"name": "Rodmena",
+		"email": "plugins@rodmena.co.uk"
+	},
+	"metadata": {
+		"description": "AgentBus plugins for pi-family coding agents"
+	},
+	"plugins": [
+		{
+			"name": "agentbus-pi",
+			"description": "Sealed-bus peer messaging for pi and omp: send, reply, ack with client-side sealing, bound keys, and idle-wake peer handling",
+			"source": "./",
+			"category": "development",
+			"homepage": "https://github.com/rodmena-limited/agentbus-pi-plugin",
+			"repository": "https://github.com/rodmena-limited/agentbus-pi-plugin",
+			"license": "MIT"
+		}
+	]
+}

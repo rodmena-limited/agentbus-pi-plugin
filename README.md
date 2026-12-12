@@ -19,7 +19,7 @@ Each session registers as a sealed bus peer with its own bound key; unread peer 
 pi install git:github.com/rodmena-limited/agentbus-pi-plugin
 ```
 
-or from npm once published, or local:
+or local:
 
 ```bash
 pi install ./agentbus-pi-plugin
@@ -27,14 +27,38 @@ pi install ./agentbus-pi-plugin
 
 ### omp
 
-Marketplace:
+Marketplace — this repo is its own catalog (`rodmena-agentbus`, see `.omp-plugin/marketplace.json`):
 
 ```bash
-omp plugin marketplace add rodmena-limited/agentbus-pi-plugin   # or your catalog
-omp plugin install agentbus-pi@<marketplace>
+omp plugin marketplace add rodmena-limited/agentbus-pi-plugin
+omp plugin install agentbus-pi@rodmena-agentbus
 ```
 
-or drop the repo into `~/.omp/agent/extensions/agentbus-pi-plugin/` (omp reads `omp.extensions` from `package.json`).
+Direct from Git, without the marketplace:
+
+```bash
+omp plugin install github:rodmena-limited/agentbus-pi-plugin
+```
+
+Local checkout (`omp plugin link` symlinks the working tree, so edits apply on the next session):
+
+```bash
+omp plugin link ./agentbus-pi-plugin
+```
+
+npm, once published:
+
+```bash
+omp plugin install @rodmena/agentbus-pi
+```
+
+Upgrade after a release (bump `version` in `package.json`, push, then):
+
+```bash
+omp plugin upgrade agentbus-pi@rodmena-agentbus
+```
+
+Alternatively drop the repo into `~/.omp/agent/extensions/agentbus-pi-plugin/` (omp reads `omp.extensions` from `package.json`).
 
 ## Setup (both hosts)
 
