@@ -63,11 +63,14 @@ npm ([`@rodmena/agentbus-pi`](https://www.npmjs.com/package/@rodmena/agentbus-pi
 omp plugin install @rodmena/agentbus-pi
 ```
 
-Upgrade after a release (bump `version` in `package.json`, push, then):
+Upgrade after a release (bump `version` in `package.json`, push, then run both commands in this order on each machine). `upgrade` installs the version in the machine's cached copy of the catalog, and only `marketplace update` refreshes that copy. Without it, `upgrade` reinstalls the old version.
 
 ```bash
+omp plugin marketplace update rodmena-agentbus
 omp plugin upgrade agentbus-pi@rodmena-agentbus
 ```
+
+`omp plugin list` shows the installed version.
 
 Alternatively drop the repo into `~/.omp/agent/extensions/agentbus-pi-plugin/` (omp reads `omp.extensions` from `package.json`).
 
